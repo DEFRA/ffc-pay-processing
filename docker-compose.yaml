@@ -6,6 +6,10 @@ services:
     image: ffc-pay-processing
     depends_on:
       - ffc-pay-processing-postgres
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-processing-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
@@ -45,6 +49,8 @@ services:
   
   ffc-pay-processing-postgres:
     image: postgres:16.5-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ffc_pay_processing
       POSTGRES_PASSWORD: ppp

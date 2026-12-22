@@ -4,8 +4,7 @@ services:
       target: development
     image: ffc-pay-processing-development
     ports:
-      - "3008:3008"
-      - "9233:9229"
+      - "127.0.0.1:3008:3008"
     environment:
       JAVA_HOME: /usr/lib/jvm/java-17-openjdk
     volumes:
@@ -14,7 +13,7 @@ services:
 
   ffc-pay-processing-postgres:
     ports:
-      - "5490:5432"
+      - "127.0.0.1:5490:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
