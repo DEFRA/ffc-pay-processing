@@ -1,3 +1,0 @@
-services:
-  ffc-pay-processing:
-    command: npm run start:debug

@@ -1,5 +1,4 @@
 ARG PARENT_VERSION=3.2.4-node24.22.1
-ARG PORT_DEBUG=9229
 ARG PORT=3008
 
 # Development
@@ -8,9 +7,8 @@ ARG PARENT_VERSION
 LABEL uk.gov.defra.ffc.parent-image=defradigital/node-development:${PARENT_VERSION}
 
 ARG PORT
-ARG PORT_DEBUG
 ENV PORT ${PORT}
-EXPOSE ${PORT} ${PORT_DEBUG}
+EXPOSE ${PORT}
 USER root
 RUN apk add --update --no-cache openjdk17-jre
 
